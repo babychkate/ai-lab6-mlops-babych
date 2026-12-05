@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+mlflow.db
+mlruns/
+data/raw/
+data/predictions/
+.env
