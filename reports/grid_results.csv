@@ -1,0 +1,8 @@
+family,params,roc_auc,skill,fit_s
+logreg,"{""C"": 0.1}",0.8487,0.697,0.39
+logreg,"{""C"": 0.6}",0.8493,0.699,0.55
+logreg,"{""C"": 3.0}",0.8491,0.698,0.56
+hgb,"{""learning_rate"": 0.05, ""max_depth"": 3}",0.8594,0.719,0.94
+hgb,"{""learning_rate"": 0.05, ""max_depth"": 6}",0.8493,0.699,1.55
+hgb,"{""learning_rate"": 0.1, ""max_depth"": 3}",0.8605,0.721,0.91
+hgb,"{""learning_rate"": 0.1, ""max_depth"": 6}",0.8433,0.687,1.46
