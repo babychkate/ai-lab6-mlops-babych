@@ -1,0 +1,149 @@
+{
+ "columns": [
+  "gender",
+  "SeniorCitizen",
+  "Partner",
+  "Dependents",
+  "tenure",
+  "PhoneService",
+  "MultipleLines",
+  "InternetService",
+  "OnlineSecurity",
+  "OnlineBackup",
+  "DeviceProtection",
+  "TechSupport",
+  "StreamingTV",
+  "StreamingMovies",
+  "Contract",
+  "PaperlessBilling",
+  "PaymentMethod",
+  "MonthlyCharges",
+  "TotalCharges",
+  "Churn",
+  "IsNewCustomer",
+  "NumServices",
+  "TenureGroup"
+ ],
+ "numeric": [
+  "SeniorCitizen",
+  "tenure",
+  "MonthlyCharges",
+  "TotalCharges",
+  "IsNewCustomer",
+  "NumServices"
+ ],
+ "min": {
+  "SeniorCitizen": 0.0,
+  "tenure": 0.0,
+  "MonthlyCharges": 18.25,
+  "TotalCharges": 0.0,
+  "IsNewCustomer": 0.0,
+  "NumServices": 0.0
+ },
+ "max": {
+  "SeniorCitizen": 1.0,
+  "tenure": 72.0,
+  "MonthlyCharges": 118.75,
+  "TotalCharges": 8684.8,
+  "IsNewCustomer": 1.0,
+  "NumServices": 7.0
+ },
+ "missing": {
+  "gender": 0.0,
+  "SeniorCitizen": 0.0,
+  "Partner": 0.0,
+  "Dependents": 0.0,
+  "tenure": 0.0,
+  "PhoneService": 0.0,
+  "MultipleLines": 0.0,
+  "InternetService": 0.0,
+  "OnlineSecurity": 0.0,
+  "OnlineBackup": 0.0,
+  "DeviceProtection": 0.0,
+  "TechSupport": 0.0,
+  "StreamingTV": 0.0,
+  "StreamingMovies": 0.0,
+  "Contract": 0.0,
+  "PaperlessBilling": 0.0,
+  "PaymentMethod": 0.0,
+  "MonthlyCharges": 0.0,
+  "TotalCharges": 0.0,
+  "Churn": 0.0,
+  "IsNewCustomer": 0.0,
+  "NumServices": 0.0,
+  "TenureGroup": 0.0
+ },
+ "categories": {
+  "gender": [
+   "Female",
+   "Male"
+  ],
+  "Partner": [
+   "No",
+   "Yes"
+  ],
+  "Dependents": [
+   "No",
+   "Yes"
+  ],
+  "PhoneService": [
+   "No",
+   "Yes"
+  ],
+  "MultipleLines": [
+   "No",
+   "Yes"
+  ],
+  "InternetService": [
+   "DSL",
+   "Fiber optic",
+   "No"
+  ],
+  "OnlineSecurity": [
+   "No",
+   "Yes"
+  ],
+  "OnlineBackup": [
+   "No",
+   "Yes"
+  ],
+  "DeviceProtection": [
+   "No",
+   "Yes"
+  ],
+  "TechSupport": [
+   "No",
+   "Yes"
+  ],
+  "StreamingTV": [
+   "No",
+   "Yes"
+  ],
+  "StreamingMovies": [
+   "No",
+   "Yes"
+  ],
+  "Contract": [
+   "Month-to-month",
+   "One year",
+   "Two year"
+  ],
+  "PaperlessBilling": [
+   "No",
+   "Yes"
+  ],
+  "PaymentMethod": [
+   "Bank transfer (automatic)",
+   "Credit card (automatic)",
+   "Electronic check",
+   "Mailed check"
+  ],
+  "TenureGroup": [
+   "0-6",
+   "13-24",
+   "25-48",
+   "49+",
+   "7-12"
+  ]
+ }
+}

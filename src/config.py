@@ -21,7 +21,7 @@ N_BATCHES = 8
 DRIFT = {"kind": "prior", "feature": "Contract",
          "value": "Month-to-month", "start": 5, "step": 0.2}
 
-MODELS = {"logreg": {"C": [0.1, 1.0, 10.0]},
+MODELS = {"logreg": {"C": [0.1, 0.6, 3.0]},
           "hgb": {"learning_rate": [0.05, 0.1], "max_depth": [3, 6]}}
 
 FAIL_RATE = 0.2
