@@ -1,0 +1,116 @@
+@startuml uml_components
+title Діаграма компонентів конвеєра, варіант 5 (Telco Customer Churn)
+
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam nodesep 20
+skinparam ranksep 60
+top to bottom direction
+
+package "1. Підготовка даних" {
+  file "data/raw/train.csv" as RAW
+  component "data_prep.py" as DATAPREP
+  file "data/reference.csv" as REF
+  folder "data/batches/\nbatch_01..batch_08" as BATCHES
+  file "data/schema.json" as SCHEMA
+
+  RAW -down-> DATAPREP
+  DATAPREP -down-> REF
+  DATAPREP -down-> BATCHES
+  DATAPREP -down-> SCHEMA
+}
+
+package "2. Ядро" {
+  component "config.py\nMETRIC = roc_auc\nGATE = 0.30, MARGIN = 0.01\nPSI_THRESHOLD = 0.2\nDEGRADATION = 0.10\nFAIL_RATE = 0.2" as CONFIG
+  component "ml.py\nbuild_pipeline, score, skill,\nis_better, degradation, psi,\nvalidate_frame" as ML
+  component "tasks.py\nload_frame, validate_data,\ntrain_candidate, load_champion" as TASKS
+
+  CONFIG -right-> ML
+  ML -right-> TASKS
+}
+
+package "3. Потоки" {
+  component "simulate.py\nreset, run,\nplot_static, plot_retrain" as SIM
+  component "inference_flow.py\nflow batch-inference-v5\ntask monitor" as INFER
+  component "training_flow.py\nflow training-v5" as TRAIN
+  component "reliability.py\nflow chaos-v5\nflow cache-demo-v5\ngantt" as REL
+  component "experiment.py\nflow timeout-demo-v5\nflow timeout-control-v5" as EXP
+
+  SIM -right-> INFER
+  INFER -right-> TRAIN : підпотік при тривозі
+}
+
+package "4. Оркестратор Prefect (127.0.0.1:4200)" {
+  component "API та інтерфейс" as PREFECTAPI
+  database "prefect.db" as PREFECTDB
+  component "Розгортання daily-v5\ninterval = 60 c" as DEPLOY
+
+  PREFECTAPI -right-> PREFECTDB
+  DEPLOY -left-> PREFECTAPI
+}
+
+package "5. MLflow (127.0.0.1:5001)" {
+  component "Експеримент\nlab6-v5-babych" as EXPTRAIN
+  component "Експеримент\nlab6-v5-babych-monitoring" as EXPMON
+  component "Реєстр lab6-v5-babych\nalias champion" as REGISTRY
+  database "mlflow.db" as MLFLOWDB
+  folder "mlruns/" as MLRUNS
+
+  EXPTRAIN -right-> MLFLOWDB
+  EXPMON -right-> MLFLOWDB
+  REGISTRY -right-> MLRUNS
+}
+
+package "6. Стан і результати" {
+  file "data/state.json" as STATE
+  folder "data/predictions/" as PRED
+  folder "data/quarantine/" as QUAR
+  folder "reports/*.csv" as CSV
+  folder "reports/figures/*.png" as FIGS
+}
+
+note right of TASKS
+  Усі потоки реєструють свої
+  запуски і задачі на сервері
+  Prefect; reliability.py читає
+  їх назад через read_flow_runs
+  і read_task_runs для 05_gantt
+end note
+
+note right of CSV
+  У reports/ пишуть також
+  training_flow.py, reliability.py,
+  experiment.py, data_prep.py
+  і git_timeline.py
+end note
+
+SCHEMA -[hidden]down- CONFIG
+TASKS -[hidden]down- SIM
+INFER -[hidden]down- PREFECTAPI
+PREFECTDB -[hidden]down- EXPTRAIN
+MLRUNS -[hidden]down- STATE
+
+REF -down-> TASKS
+BATCHES -down-> TASKS
+SCHEMA -down-> ML
+
+TASKS -down-> SIM
+TASKS -down-> REL
+TASKS -down-> EXP
+
+TRAIN -down-> PREFECTAPI
+INFER -down-> PREFECTAPI
+DEPLOY -up-> INFER : розклад і Custom run
+
+TRAIN -down-> EXPTRAIN
+TRAIN -down-> REGISTRY : register_model, alias
+INFER -down-> EXPMON
+REGISTRY -up-> INFER : models:/...@champion
+
+INFER -down-> STATE
+INFER -down-> PRED
+INFER -down-> QUAR
+SIM -down-> CSV
+SIM -down-> FIGS
+
+@enduml

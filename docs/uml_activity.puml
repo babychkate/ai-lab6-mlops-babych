@@ -1,0 +1,82 @@
+@startuml uml_activity
+title Діаграма діяльності потоку batch_inference_flow, варіант 5
+
+skinparam shadowing false
+
+start
+:read_state();
+:b = batch_id or state["next_batch"];
+
+if (b > N_BATCHES (8)?) then (так)
+  :log "Усі пакети оброблено";
+  stop
+else (ні)
+endif
+
+:load_frame("data/batches/batch_bb.csv");
+:load_champion() -> models:/lab6-v5-babych@champion;
+
+if (validate_data(batch): схема, пропуски, діапазон) then (DataValidationError)
+  :перемістити пакет у data/quarantine/;
+  :log "Карантин";
+  :state["next_batch"] = b + 1;
+  :повернути status = "quarantine", модель не викликається;
+  stop
+else (дані придатні)
+endif
+
+:split_xy(batch);
+:model.predict(X);
+:зберегти data/predictions/batch_bb.csv;
+
+:monitor(ref, batch, model, tags);
+note right
+  PSI кожної ознаки, PSI_BINS = 10
+  roc_auc на мітках пакета
+  degradation відносно val_score = 0.8605
+end note
+
+if (max_psi > psi_threshold (0.2; 0.06 у симуляції) або degradation > 0.10?) then (так)
+  :alert = True;
+else (ні)
+  :alert = False;
+endif
+
+:mlflow.log у lab6-v5-babych-monitoring;
+note right
+  batch, model_version, psi_threshold,
+  roc_auc, degradation, max_psi, alert
+end note
+
+if (alert AND auto_retrain?) then (так)
+  partition "Підпотік training_flow(upto_batch = b, search = False)" {
+    :train = reference + batch_01..b-1, valid = batch_b;
+    :base = score(dummy_model());
+    :train_candidate.map() для сімейства і параметрів чемпіона з тегів;
+    :best = найкращий кандидат;
+    if (skill(best, base) >= GATE 0.30 і is_better(best, champion, MARGIN 0.01)?) then (gate пройдено)
+      if (APPROVAL == "manual"?) then (так)
+        :pause_flow_run(wait_for_input = Approval, timeout = 600);
+        if (approve?) then (схвалено)
+          :register_model();
+          :set_registered_model_alias("champion");
+        else (відхилено або тайм-аут)
+          :чемпіон залишається незмінним;
+        endif
+      else (auto)
+        :register_model();
+        :set_registered_model_alias("champion");
+      endif
+    else (gate не пройдено)
+      :чемпіон залишається незмінним;
+    endif
+  }
+else (ні)
+endif
+
+:create_markdown_artifact("monitoring-v5");
+:state["next_batch"] = b + 1;
+:повернути рядок моніторингу: batch, version, roc_auc, degradation, max_psi, alert, promoted;
+stop
+
+@enduml
