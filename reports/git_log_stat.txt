@@ -138,3 +138,25 @@ Date:   06.12.2026 14:39
  reports/figures/uml_components.png | Bin 0 -> 88048 bytes
  src/git_timeline.py                |  24 ++++++++
  5 files changed, 222 insertions(+)
+
+commit 68a24e69a8742aba8e8bf34e33874011e85790b7
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   06.12.2026 14:40
+
+    історія комітів
+
+ reports/figures/09_git_timeline.png | Bin 0 -> 37041 bytes
+ reports/git_history.txt             |  11 +++
+ reports/git_log_stat.txt            | 140 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 151 insertions(+)
+
+commit 5f3fbc9c96cd9f830f8ca542cb3afcbed488168b
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   06.12.2026 14:43
+
+    історія комітів
+
+ reports/figures/09_git_timeline.png | Bin 37041 -> 34327 bytes
+ reports/git_history.txt             |  23 ++++++++++++-----------
+ src/git_timeline.py                 |   3 ++-
+ 3 files changed, 14 insertions(+), 12 deletions(-)
