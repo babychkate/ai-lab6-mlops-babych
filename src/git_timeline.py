@@ -5,7 +5,8 @@ from datetime import datetime
 import matplotlib.pyplot as plt
 
 log = subprocess.run(["git", "log", "--reverse", "--pretty=format:%h|%at|%s"],
-                     capture_output=True, text=True, check=True).stdout
+                     capture_output=True, text=True, check=True,
+                     encoding="utf-8").stdout
 rows = [line.split("|", 2) for line in log.splitlines()]
 t0 = int(rows[0][1])
 minutes = [(int(t) - t0) / 60 for _, t, _ in rows]
