@@ -29,7 +29,7 @@ PSI_THRESHOLD = 0.2
 PSI_BINS = 10
 NO_DRIFT_COLS = []
 DEGRADATION = 0.10
-APPROVAL = "auto"
+APPROVAL = "manual"          # "auto" або "manual" (підтвердження в UI)
 
 SEED = VARIANT
 EXPERIMENT = f"lab6-v{VARIANT}-{SURNAME}"

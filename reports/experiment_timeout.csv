@@ -1,0 +1,36 @@
+timeout,family,params,state,fit_s,roc_auc,runner
+0.0,logreg,"{""C"": 0.1}",Completed,0.82,0.8487,потоки
+0.0,logreg,"{""C"": 0.6}",Completed,0.8,0.8493,потоки
+0.0,logreg,"{""C"": 3.0}",Completed,0.86,0.8491,потоки
+0.0,hgb,"{""learning_rate"": 0.05, ""max_depth"": 3}",Completed,1.36,0.8594,потоки
+0.0,hgb,"{""learning_rate"": 0.05, ""max_depth"": 6}",Completed,2.11,0.8493,потоки
+0.0,hgb,"{""learning_rate"": 0.1, ""max_depth"": 3}",Completed,1.37,0.8605,потоки
+0.0,hgb,"{""learning_rate"": 0.1, ""max_depth"": 6}",Completed,1.99,0.8433,потоки
+1.36,logreg,"{""C"": 0.1}",Completed,0.39,0.8487,потоки
+1.36,logreg,"{""C"": 0.6}",Completed,0.51,0.8493,потоки
+1.36,logreg,"{""C"": 3.0}",Completed,0.5,0.8491,потоки
+1.36,hgb,"{""learning_rate"": 0.05, ""max_depth"": 3}",Completed,0.9,0.8594,потоки
+1.36,hgb,"{""learning_rate"": 0.05, ""max_depth"": 6}",Completed,1.59,0.8493,потоки
+1.36,hgb,"{""learning_rate"": 0.1, ""max_depth"": 3}",Completed,0.87,0.8605,потоки
+1.36,hgb,"{""learning_rate"": 0.1, ""max_depth"": 6}",Completed,1.45,0.8433,потоки
+0.88,logreg,"{""C"": 0.1}",Completed,0.47,0.8487,потоки
+0.88,logreg,"{""C"": 0.6}",Completed,0.51,0.8493,потоки
+0.88,logreg,"{""C"": 3.0}",Completed,0.43,0.8491,потоки
+0.88,hgb,"{""learning_rate"": 0.05, ""max_depth"": 3}",Completed,0.94,0.8594,потоки
+0.88,hgb,"{""learning_rate"": 0.05, ""max_depth"": 6}",Completed,1.68,0.8493,потоки
+0.88,hgb,"{""learning_rate"": 0.1, ""max_depth"": 3}",Completed,0.9,0.8605,потоки
+0.88,hgb,"{""learning_rate"": 0.1, ""max_depth"": 6}",Completed,1.45,0.8433,потоки
+1.36,logreg,"{""C"": 0.1}",Completed,0.13,0.8487,процеси
+1.36,logreg,"{""C"": 0.6}",Completed,0.15,0.8493,процеси
+1.36,logreg,"{""C"": 3.0}",Completed,0.15,0.8491,процеси
+1.36,hgb,"{""learning_rate"": 0.05, ""max_depth"": 3}",Completed,0.4,0.8594,процеси
+1.36,hgb,"{""learning_rate"": 0.05, ""max_depth"": 6}",Completed,0.77,0.8493,процеси
+1.36,hgb,"{""learning_rate"": 0.1, ""max_depth"": 3}",Completed,0.27,0.8605,процеси
+1.36,hgb,"{""learning_rate"": 0.1, ""max_depth"": 6}",Completed,0.71,0.8433,процеси
+0.88,logreg,"{""C"": 0.1}",Completed,0.15,0.8487,процеси
+0.88,logreg,"{""C"": 0.6}",Completed,0.18,0.8493,процеси
+0.88,logreg,"{""C"": 3.0}",Completed,0.17,0.8491,процеси
+0.88,hgb,"{""learning_rate"": 0.05, ""max_depth"": 3}",Completed,0.5,0.8594,процеси
+0.88,hgb,"{""learning_rate"": 0.05, ""max_depth"": 6}",Completed,0.99,0.8493,процеси
+0.88,hgb,"{""learning_rate"": 0.1, ""max_depth"": 3}",Completed,0.34,0.8605,процеси
+0.88,hgb,"{""learning_rate"": 0.1, ""max_depth"": 6}",Completed,0.87,0.8433,процеси

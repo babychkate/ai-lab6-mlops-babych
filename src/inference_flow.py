@@ -34,7 +34,8 @@ def monitor(ref: pd.DataFrame, batch: pd.DataFrame, model, tags: dict) -> dict:
 
 
 @flow(name=f"batch-inference-v{VARIANT}", log_prints=True)
-def batch_inference_flow(batch_id: int = 0, auto_retrain: bool = False):
+def batch_inference_flow(batch_id: int = 0, auto_retrain: bool = False,
+                         psi_threshold: float = PSI_THRESHOLD):
     log = get_run_logger()
     state = read_state()
     b = batch_id or state["next_batch"]
@@ -61,11 +62,12 @@ def batch_inference_flow(batch_id: int = 0, auto_retrain: bool = False):
     out.to_csv(f"data/predictions/batch_{b:02d}.csv", index=False)
 
     m = monitor(load_frame("data/reference.csv"), batch, model, tags)
-    alert = m["max_psi"] > PSI_THRESHOLD or m["degradation"] > DEGRADATION
+    alert = m["max_psi"] > psi_threshold or m["degradation"] > DEGRADATION
 
     mlflow.set_experiment(EXPERIMENT + "-monitoring")
     with mlflow.start_run(run_name=f"batch-{b:02d}"):
-        mlflow.log_params({"batch": b, "model_version": version})
+        mlflow.log_params({"batch": b, "model_version": version,
+                           "psi_threshold": psi_threshold})
         mlflow.log_metrics({METRIC: m["metric"], "degradation": m["degradation"],
                             "max_psi": m["max_psi"], "alert": int(alert)})
 

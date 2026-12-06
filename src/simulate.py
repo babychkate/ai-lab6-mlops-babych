@@ -8,6 +8,11 @@ import mlflow
 import pandas as pd
 from mlflow import MlflowClient
 
+# З порогом варіанта (0.2) жодна тривога не спрацьовує, тому для
+# демонстрації перенавчання в режимі retrain поріг знижено до рівня,
+# трохи вищого за шумовий (на пакетах без дрейфу max PSI ≤ 0.050).
+DEMO_PSI_THRESHOLD = 0.06
+
 from config import (DEGRADATION, EXPERIMENT, METRIC, MODEL_NAME, N_BATCHES,
                     PSI_THRESHOLD)
 from inference_flow import batch_inference_flow
@@ -23,9 +28,10 @@ def reset():
     Path("data/state.json").write_text(json.dumps({**state, "next_batch": 1}))
 
 
-def run(mode):
+def run(mode, psi_threshold=PSI_THRESHOLD):
     reset()
-    rows = [batch_inference_flow(batch_id=b, auto_retrain=(mode == "retrain"))
+    rows = [batch_inference_flow(batch_id=b, auto_retrain=(mode == "retrain"),
+                                 psi_threshold=psi_threshold)
             for b in range(1, N_BATCHES + 1)]
     df = pd.DataFrame(rows)
     df.to_csv(f"reports/monitoring_{mode}.csv", index=False)
@@ -69,7 +75,7 @@ def plot_retrain(static, retrain):
 if __name__ == "__main__":
     import sys
     if "retrain" in sys.argv:                      # крок 8
-        retrain = run("retrain"); reset()
+        retrain = run("retrain", DEMO_PSI_THRESHOLD); reset()
         plot_retrain(pd.read_csv("reports/monitoring_static.csv"), retrain)
         runs = mlflow.search_runs(experiment_names=[EXPERIMENT])
         runs.to_csv("reports/mlflow_runs.csv", index=False)
