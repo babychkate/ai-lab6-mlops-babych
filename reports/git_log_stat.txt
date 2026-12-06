@@ -1,0 +1,140 @@
+commit 66b30304a6e25c10e53c277dee0ea3fbbb276f08
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   05.12.2026 13:11
+
+    крок 1: середовище і параметри варіанта
+
+ .gitignore                        |   7 ++
+ README.md                         |  14 ++++
+ reports/figures/s1_mlflow_ui.png  | Bin 0 -> 53589 bytes
+ reports/figures/s1_prefect_ui.png | Bin 0 -> 85641 bytes
+ requirements.txt                  | 165 ++++++++++++++++++++++++++++++++++++++
+ src/config.py                     |  37 +++++++++
+ 6 files changed, 223 insertions(+)
+
+commit 204a0427c216766fec7826a790ff14985e0915ac
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   05.12.2026 13:37
+
+    крок 2: еталон і пакети даних
+
+ data/batches/batch_01.csv           |  530 +++++++
+ data/batches/batch_02.csv           |  530 +++++++
+ data/batches/batch_03.csv           |  529 +++++++
+ data/batches/batch_04.csv           |  529 +++++++
+ data/batches/batch_05.csv           |  634 ++++++++
+ data/batches/batch_06.csv           |  740 +++++++++
+ data/batches/batch_07.csv           |  845 +++++++++++
+ data/batches/batch_08.csv           |  951 ++++++++++++
+ data/reference.csv                  | 2818 +++++++++++++++++++++++++++++++++++
+ data/schema.json                    |  149 ++
+ reports/figures/01_data_profile.png |  Bin 0 -> 45239 bytes
+ src/config.py                       |    2 +-
+ src/data_prep.py                    |  133 ++
+ 13 files changed, 8389 insertions(+), 1 deletion(-)
+
+commit 5e8d959c3b8b49609b417990e7e570b979f0fa3f
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   05.12.2026 14:28
+
+    крок 3: задачі і перший потік
+
+ reports/figures/s3a_flow_completed.png | Bin 0 -> 163510 bytes
+ reports/figures/s3b_flow_failed.png    | Bin 0 -> 167852 bytes
+ src/ml.py                              | 136 +++++++++++++++++++++++++++++++++
+ src/tasks.py                           |  59 ++++++++++++++
+ src/training_flow.py                   |  22 ++++++
+ 5 files changed, 217 insertions(+)
+
+commit 2caea6a4eddf522187034734cf6f49d86aa94fb6
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   05.12.2026 14:57
+
+    крок 4: пошук моделей і реєстр
+
+ data/state.json                    |   1 +
+ reports/figures/02_grid_search.png | Bin 0 -> 43714 bytes
+ reports/figures/s4_mlflow_runs.png | Bin 0 -> 157079 bytes
+ reports/figures/s4_registry.png    | Bin 0 -> 130194 bytes
+ reports/grid_results.csv           |   8 ++
+ reports/mlflow_runs.csv            |   9 +++
+ src/training_flow.py               | 153 +++++++++++++++++++++++++++++++++----
+ 7 files changed, 157 insertions(+), 14 deletions(-)
+
+commit ea9e624e609a272cef2c6c36b6ab7af21cf652fb
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   05.12.2026 15:07
+
+    крок 5: прогноз
+
+ README.md | 125 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 123 insertions(+), 2 deletions(-)
+
+commit 96ec3c7b36bf5fa6e3d30238640a2d5b21bf898f
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   05.12.2026 15:39
+
+    крок 6: надійність конвеєра
+
+ reports/cache_runs.csv         |   5 ++
+ reports/chaos_runs.csv         |  81 ++++++++++++++++++++
+ reports/figures/03_retries.png | Bin 0 -> 52791 bytes
+ reports/figures/04_cache.png   | Bin 0 -> 19637 bytes
+ reports/figures/05_gantt.png   | Bin 0 -> 29362 bytes
+ src/reliability.py             | 168 +++++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 254 insertions(+)
+
+commit 125c1f44628e92f9d0fd37acb21c1bcea6ee0267
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   05.12.2026 16:03
+
+    крок 7: інференс і моніторинг
+
+ reports/figures/06_monitoring.png | Bin 0 -> 91875 bytes
+ reports/figures/s7_artifact.png   | Bin 0 -> 156252 bytes
+ reports/figures/s7_deployment.png | Bin 0 -> 231967 bytes
+ reports/monitoring_static.csv     |   9 ++++
+ src/inference_flow.py             |  99 ++++++++++++++++++++++++++++++++++++++
+ src/simulate.py                   |  80 ++++++++++++++++++++++++++++++
+ 6 files changed, 188 insertions(+)
+
+commit 23e1b2ab0f268b73a75b55026bcd35043c6458d9
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   06.12.2026 14:14
+
+    крок 8: перенавчання і експеримент
+
+ reports/experiment_timeout.csv        |  36 ++++++++
+ reports/figures/07_retrain_effect.png | Bin 0 -> 70656 bytes
+ reports/figures/08_experiment.png     | Bin 0 -> 97024 bytes
+ reports/figures/s8_approval.png       | Bin 0 -> 118388 bytes
+ reports/figures/s8_reject.png         | Bin 0 -> 133471 bytes
+ reports/mlflow_runs.csv               |  22 +++--
+ reports/monitoring_retrain.csv        |   9 ++
+ src/config.py                         |   2 +-
+ src/experiment.py                     | 153 ++++++++++++++++++++++++++++++++++
+ src/inference_flow.py                 |   8 +-
+ src/simulate.py                       |  12 ++-
+ 11 files changed, 226 insertions(+), 16 deletions(-)
+
+commit a23c094fb4d2537fc5b8bdc03360af33ca77d8c9
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   06.12.2026 14:22
+
+    крок 9: аналіз інцидентів
+
+ README.md | 105 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 103 insertions(+), 2 deletions(-)
+
+commit 4c9daf4432143de0dddd86a983b2958fc46c07bd
+Author: Бабич Катерина <kateryna.babych.pz.2023@lpnu.ua>
+Date:   06.12.2026 14:39
+
+    крок 10: UML-діаграми та історія комітів
+
+ docs/uml_activity.puml             |  82 ++++++++++++++++++++++++++
+ docs/uml_components.puml           | 116 +++++++++++++++++++++++++++++++++++++
+ reports/figures/uml_activity.png   | Bin 0 -> 75749 bytes
+ reports/figures/uml_components.png | Bin 0 -> 88048 bytes
+ src/git_timeline.py                |  24 ++++++++
+ 5 files changed, 222 insertions(+)
